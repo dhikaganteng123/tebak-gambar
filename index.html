@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tebak Gambar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="benarNotif" class="benar-notif">Benar!</div>
+    <audio id="bgmusic" autoplay loop>
+      <source src="backsound.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="sfxType" src="typewriter.mp3"></audio>
+    <audio id="sfxBenar" src="benar.mp3"></audio>
+    <audio id="sfxSalah" src="salah.mp3"></audio>
+
+    <div class="container" id="game">
+      <h1 style="color: #388e3c">Tebak Gambar Spesial Halal Bi halal</h1>
+
+      <img src="gambar1.png" alt="Tebak Gambar" id="tebakGambar" />
+
+      <div class="answer" id="jawaban" style="display: none">
+        Jawaban: Potongan Harga
+      </div>
+
+      <div class="input-section">
+        <input
+          type="text"
+          id="userAnswer"
+          placeholder="Masukkan jawaban kamu..."
+        />
+        <button class="btn-cek-jawaban" onclick="checkAnswer()">
+          Cek Jawaban
+        </button>
+
+        <img
+          src="wrong.png"
+          alt="Salah"
+          id="wrongImage"
+          style="display: none; width: 40px; vertical-align: middle"
+        />
+        <div id="salahEffect">❌ Yah, belum tepat!</div>
+      </div>
+
+      <button id="hintBtn" onclick="tampilkanHint()">Hint</button>
+      <button id="backBtn" onclick="prevSoal()" disabled>⬅</button>
+      <button id="nextBtn" onclick="nextSoal()">Soal Selanjutnya</button>
+      <button class="fullscreen-btn" onclick="toggleFullscreen()"> l⃞  </button>
+    </div>
+
+    <div id="jawabanOverlay" class="overlay hidden">
+      <div class="jawaban-box">
+        <div
+          id="userJawabanText"
+          style="white-space: pre-wrap"
+          class="jawaban-teks"
+        ></div>
+
+        <img id="emojiSmile" src="emoji-netral.jpg" class="emoji-img" />
+        <div id="statusJawabanIcon" class="ikon-status"></div>
+        <div id="feedbackText" class="feedback"></div>
+      </div>
+    </div>
+
+    <div id="selesaiScreen" class="selesai hidden">
+      <h1>🎉 Terima kasih sudah bermain!</h1>
+      <p>Sampai jumpa di tebak gambar berikutnya 🌟</p>
+      <button onclick="location.reload()">Main Lagi</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
